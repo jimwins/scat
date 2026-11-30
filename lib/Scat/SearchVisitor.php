@@ -50,6 +50,7 @@ class SearchVisitor implements \OE\Lukas\Visitor\IQueryItemVisitor
   {
     $name= strtolower($term->getNominator()->getWord());
     $value= $term->getTerm()->getToken();
+    $value= addslashes($value);
     /* TODO handle different terms here */
     switch ($name) {
     case 'active':
@@ -169,7 +170,7 @@ class SearchVisitor implements \OE\Lukas\Visitor\IQueryItemVisitor
                                            promo_price, net_price),
                            net_price))
                FROM vendor_item
-              WHERE vendor_item.item_id = item.id AND vendor_item.active)) / sale_price(item.retail_price, item.discount_type, item.discount) < $value)";
+              WHERE vendor_item.item_id = item.id AND vendor_item.active)) / sale_price(item.retail_price, item.discount_type, item.discount) < " . (float)$value . ")";
       break;
     case 'image':
     case 'media':
